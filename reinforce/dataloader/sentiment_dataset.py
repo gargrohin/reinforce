@@ -188,6 +188,7 @@ def create_sentiment_dataloader(
     # Load tokenizer
     tokenizer = GPT2Tokenizer.from_pretrained("gpt2")
     tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "left"  # Left-pad for correct generation
 
     # Process dataset - wrap process_batch to pass tokenizer
     def process_fn(examples):

@@ -69,6 +69,7 @@ class ReinforceTrainer:
 
         self.tokenizer = GPT2Tokenizer.from_pretrained("gpt2")
         self.tokenizer.pad_token = self.tokenizer.eos_token
+        self.tokenizer.padding_side = "left"
 
         # Tracking
         self.global_step = 0
