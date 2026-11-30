@@ -44,6 +44,8 @@ def parse_args():
                         help="Learning rate")
     parser.add_argument("--max_new_tokens", type=int, default=10,
                         help="Number of tokens to generate")
+    parser.add_argument("--kl_coef", type=float, default=0.2,
+                        help="KL divergence penalty coefficient (beta)")
 
     # Device
     parser.add_argument("--device", type=str, default="cuda",
@@ -70,6 +72,7 @@ def main():
         num_epochs=args.epochs,
         learning_rate=args.lr,
         max_new_tokens=args.max_new_tokens,
+        kl_coef=args.kl_coef,
         device=args.device
     )
 
